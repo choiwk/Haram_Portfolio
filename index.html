@@ -25,7 +25,8 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
 .wf .over{position:fixed;inset:0;pointer-events:none}
 .wf .cloudbox canvas{position:absolute;left:0;top:0;will-change:transform}
 .wf .grain{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.wf .letterbox{position:fixed;left:0;right:0;height:0;background:#0B0A09;z-index:3;pointer-events:none}
+.wf .letterbox{position:fixed;left:0;right:0;height:7vh;background:#0B0A09;z-index:3;pointer-events:none;transform:scaleY(0);will-change:transform}
+.wf #lbTop{transform-origin:50% 0}.wf #lbBot{transform-origin:50% 100%}
 .wf .seam{position:fixed;left:50%;top:0;bottom:0;width:1px;z-index:2;background:linear-gradient(180deg,transparent,#C9A44C 20%,#C9A44C 80%,transparent);opacity:0;pointer-events:none}
 /* pins */
 .wf .pin{position:absolute;left:0;top:0;opacity:0;transition:opacity .72s var(--ease)}
@@ -37,7 +38,7 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
 .wf .pin .x i{position:absolute;inset:7px;border:1px solid #F2F1ED;border-radius:50%}
 .wf .pin .ln{position:absolute;left:12px;top:0;height:1px;width:56px;background:#F2F1ED;transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--ease) .15s}
 .wf .pin.on .ln{transform:scaleX(1)}
-.wf .pin .lb{position:absolute;left:74px;top:-22px;width:210px;padding:8px 11px 9px;border:1px solid rgba(242,241,237,.35);background:rgba(11,10,9,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transform:translateY(6px);transition:transform .72s var(--ease) .2s}
+.wf .pin .lb{position:absolute;left:74px;top:-22px;width:210px;padding:8px 11px 9px;border:1px solid rgba(242,241,237,.35);background:rgba(11,10,9,.72);transform:translateY(6px);transition:transform .72s var(--ease) .2s}
 .wf .pin.on .lb{transform:none}
 .wf .pin.flip .ln{left:auto;right:12px;transform-origin:100% 50%}
 .wf .pin.flip .lb{left:auto;right:74px}
@@ -89,7 +90,7 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
 .wf .body{font-size:clamp(14px,1.05vw,16px);line-height:1.7;color:var(--fg2);max-width:27em;margin:18px 0 0}
 .wf .num{font-family:var(--disp);font-weight:300;font-size:clamp(110px,15vw,240px);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .wf .quote{font-family:var(--disp);font-style:italic;font-weight:300;font-size:clamp(20px,1.9vw,28px);line-height:1.35;max-width:18em;color:var(--fg);margin:0}
-.wf .ts .disp,.wf .ts .h2,.wf .ts .body,.wf .ts .fact span{text-shadow:0 2px 26px rgba(11,10,9,.55)}
+.wf .ts .disp,.wf .ts .h2,.wf .ts .body,.wf .ts .fact span{text-shadow:0 1px 14px rgba(11,10,9,.6)}
 .wf .hero-l>span{transform:translateY(110%);transition:transform 1.4s var(--ease)}
 .wf.loaded .hero-l>span{transform:none}
 .wf .fade{opacity:0;transform:translateY(14px);transition:opacity 1.15s var(--ease),transform 1.15s var(--ease)}
@@ -189,7 +190,6 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
   <canvas class="over" id="fx" style="z-index:3;width:100%;height:100%" aria-hidden="true"></canvas>
   <div class="letterbox" id="lbTop" style="top:0" aria-hidden="true"></div>
   <div class="letterbox" id="lbBot" style="bottom:0" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
 
   <header class="bar" id="bar">
     <a class="logo" href="#hero" aria-label="HaRam 처음으로">
@@ -287,7 +287,7 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
     <!-- 06 -->
     <section class="scene" id="share" style="height:320vh" data-name="The Share" data-ch="2">
       <div class="sticky">
-        <div class="blk" style="left:50%;top:50%;width:min(380px,34vw);transform:translate(-50%,-50%);text-align:center" data-in=".32">
+        <div class="blk" style="left:50%;top:50%;width:min(360px,25vw);transform:translate(-50%,-50%);text-align:center" data-in=".32">
           <p class="mono gold" style="margin:0 0 16px">정월대보름 · 부럼</p>
           <p class="fact" style="display:block;border:0;padding:0;margin:0 auto 18px"><span>우리는 호두를 깨며 서로의 한 해 건강을 빕니다. 호두는 나눌 때 비로소 열매가 됩니다.</span></p>
           <h2 class="h2" style="font-size:clamp(28px,3.2vw,52px)"><span class="l"><span>반으로 나누면</span></span><span class="l"><span><em>두 배</em>가 됩니다.</span></span></h2>
@@ -482,7 +482,7 @@ class Film {
       { id:'orchard', tex:'2746d3191f64287cca81d7b95ed045b0', focus:.5, z:[1.0,1.38], pan:[[0,.04],[0,-.03]], par:[[0,0],[.01,.03]], sway:1, swayY:.92, dapple:1, enter:3 },
       { id:'harvest', tex:'ca1a179cc2a3fa80ba11d95a23976e29', focus:.6, z:[1.1,1.1], pan:[[-.05,0],[.05,0]], par:[[.03,0],[-.03,0]], near:[[.56,.6,.16,.42],[.8,.5,.14,.5],[.2,.75,.17,.25]], sway:.5, swayY:.42, enter:4 },
       { id:'share', tex:'61fe99282abd77c6ea05eec78992aaa0', focus:.72, z:[1.08,1.0], pan:[[0,0],[0,0]], par:[[.012,0],[-.012,0]], near:[[.6,.62,.36,.3]], steam:[.835,.25], flicker:.4, split:1, enter:4 },
-      { id:'grove', mode:2, enter:4 },
+      { id:'grove', mode:2, z:[1,1], pan:[[0,0],[0,0]], par:[[0,0],[0,0]], enter:4 },
       { id:'desk', tex:'e775a1ac145b602bce77d4c829b189cd', focus:.55, z:[1.26,1.04], pan:[[.06,.05],[-.02,0]], par:[[0,.025],[0,-.025]], near:[[.5,.75,.5,.3]], sweep:[-.4,1.6], enter:4 },
       { id:'blueprint', tex:'5fd2dbe46ea585a60d4db41a624269db', focus:.6, z:[1,2.6], pan:[[0,0],[0,0]], par:[[0,0],[0,0]], target:[.57,.68], enter:2 },
       { id:'tree', tex:'3fdfd1eb60dc7db8c9d44836cc1f6a08', focus:.5, z:[1.3,1.0], pan:[[0,-.05],[0,0]], par:[[0,.03],[0,-.015]], near:[[.45,.78,.4,.22]], sway:.8, swayY:.6, enter:4 },
@@ -503,7 +503,7 @@ uniform vec3 uSteam; uniform vec4 uNear[3]; uniform int uNearN, uMode, uTrans; u
 float h(vec2 q){ return fract(sin(dot(q, vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 q){ vec2 i=floor(q), f=fract(q); f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
-float fbm(vec2 q){ float a=.5, s=0.; for(int k=0;k<4;k++){ s+=a*n(q); q*=2.03; a*=.5; } return s; }
+float fbm(vec2 q){ float a=.5, s=0.; for(int k=0;k<3;k++){ s+=a*n(q); q*=2.03; a*=.5; } return s; }
 vec2 toImg(vec2 s){ return uCover.zw + uPan + (s-.5)*uCover.xy/uZoom; }
 float depth(vec2 uv){
   if(uMode==1) return .15 + .8*texture(uMask, uv).a;
@@ -518,7 +518,6 @@ void main(){
   vec3 col;
   if(uMode==2){
     col = mix(vec3(.07,.23,.45), vec3(.30,.53,.81), smoothstep(0.,1.,s.y));
-    col += (fbm(s*3.+vec2(uTime*.02,0.))-.5)*.06;
   } else {
     vec2 uv = toImg(s);
     float d = depth(uv);
@@ -536,8 +535,8 @@ void main(){
     } else col = texture(uTex, uv).rgb;
     if(uFlicker>0.) col *= 1. + uFlicker*(n(vec2(uTime*5.,1.7))-.5)*.16 + uFlicker*.04*sin(uTime*11.);
     if(uSweep>-4.){ float b = exp(-pow((s.x*.8+s.y*.6-uSweep)/.1,2.)); col += vec3(1.,.82,.55)*b*.16; }
-    if(uDapple>0.){ float q = fbm(uv*6.+vec2(uTime*.05, uTime*.03)); col *= 1. + (q-.5)*.42*uDapple; }
-    if(uSteam.z>0.){
+    if(uDapple>0.){ float q = n(uv*6.+vec2(uTime*.05, uTime*.03)); col *= 1. + (q-.5)*.42*uDapple; }
+    if(uSteam.z>0. && abs(uv.x-uSteam.x)<.08 && uv.y<uSteam.y+.02 && uv.y>uSteam.y-.3){
       vec2 q = uv-uSteam.xy; float up = c01(-q.y/.26);
       float wob = sin(q.y*22.+uTime*1.6)*.012*up + sin(q.y*9.-uTime)*.01*up;
       float body = smoothstep(.035+.03*up, 0., abs(q.x+wob));
@@ -610,9 +609,13 @@ void main(){
       items:[...el.querySelectorAll('[data-in],[data-out]')].map((n) => ({ n, a:n.dataset.in ? +n.dataset.in : null, o:n.dataset.out ? n.dataset.out.split(' ').map(Number) : null,
         lines:[...n.querySelectorAll('.l>span')].filter((x) => !x.parentElement.classList.contains('hero-l')), count:n.querySelector('[data-count]') })) }));
     const pins = $$('#pins .pin').map((d) => ({ d, sc:d.dataset.scene, x:+d.dataset.x, y:+d.dataset.y }));
-    let W = 0, H = 0, ih = 0;
+    let W = 0, H = 0, ih = 0, reelW = 0, fxDirty = true, quality = 1, ema = 16, lastQ = 0;
+    // write a style only when it changes: avoids needless style recalcs every frame
+    const css = (el, p, v) => { const k = '_' + p; if (el[k] !== v) { el[k] = v; el.style[p] = v; } };
+    const txt = (el, v) => { if (el._t !== v) { el._t = v; el.textContent = v; } };
     const measure = () => { W = innerWidth; H = innerHeight; ih = H; const dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = W * dpr * (mobile() ? .8 : 1) | 0; cv.height = H * dpr * (mobile() ? .8 : 1) | 0; fx.width = W * dpr; fx.height = H * dpr; fc.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const gs = Math.min(dpr, 1340 / W, mobile() ? 1.1 : 1.25) * quality, fd = Math.min(dpr, 1.25); reelW = 0;
+      cv.width = W * gs | 0; cv.height = H * gs | 0; fx.width = W * fd | 0; fx.height = H * fd | 0; fc.setTransform(fd, 0, 0, fd, 0, 0);
       S.forEach((s) => { s.top = s.el.offsetTop; s.h = s.el.offsetHeight; }); };
     on(window, 'resize', measure); on(window, 'load', measure); measure();
     const ptr = { x:0, y:0 }, ps = { x:0, y:0 };
@@ -630,6 +633,7 @@ void main(){
 
     let sy = scrollY; const t0 = performance.now();
     const chapters = $$('.chapters a'), bar = $('#bar'), cream = $('#cream'), seam = $('#seam'), reel = $('#reel');
+    const lbTop = $('#lbTop'), lbBot = $('#lbBot'), routeMask = $('#routeMask'), routePts = $$('#route .pt'), reelNo = $('#reelNo'), sceneNo = $('#sceneNo'), sceneName = $('#sceneName'), track = $('#track');
 
     const draw = (s, alpha, trans, tp, t, extra) => {
       const cfg = s.cfg, m = motion();
@@ -665,8 +669,18 @@ void main(){
 
     const frame = (now) => {
       if (this.dead) return;
+      try { step(now); } catch (err) { console.warn(err); }
+      this.raf = requestAnimationFrame(frame);
+    };
+    const step = (now) => {
       const t = (now - t0) / 1000, m = motion();
-      sy += (scrollY - sy) * (reduce ? 1 : .12);
+      const dt = Math.min(.05, (now - (this.last || now)) / 1000); this.last = now;
+      // keep the film fluid on modest GPUs: lower the render size while frames run long, raise it back when there is room
+      ema = ema * .92 + dt * 1000 * .08;
+      if (now - lastQ > 900) { lastQ = now; const q0 = quality;
+        if (ema > 22 && quality > .5) quality = Math.max(.5, quality * .82); else if (ema < 14 && quality < 1) quality = Math.min(1, quality * 1.1);
+        if (q0 !== quality) measure(); }
+      sy += (scrollY - sy) * (reduce ? 1 : 1 - Math.pow(.0008, dt)); if (Math.abs(scrollY - sy) < .5) sy = scrollY;
       ps.x += (ptr.x - ps.x) * .05; ps.y += (ptr.y - ps.y) * .05;
       S.forEach((s) => { s.p = (sy - s.top) / Math.max(1, s.h - ih); s.e = c01((sy - (s.top - ih * .8)) / (ih * .8)); });
       let cur = 0; S.forEach((s, i) => { if (s.top - ih * .5 <= sy) cur = i; });
@@ -675,7 +689,7 @@ void main(){
 
       // letterbox bars close slightly during every scene change: the cut feels like film
       const cut = base ? Math.sin(Math.PI * tp) : 0;
-      $('#lbTop').style.height = $('#lbBot').style.height = (cut * (mobile() ? 4 : 7)).toFixed(2) + 'vh';
+      const lb = `scaleY(${(cut * (mobile() ? .6 : 1)).toFixed(3)})`; css(lbTop, 'transform', lb); css(lbBot, 'transform', lb);
 
       if (prog) {
         gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.043, .039, .035, 1); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -686,18 +700,18 @@ void main(){
       // overlays tied to scenes
       const gIdx = S.findIndex((s) => s.id === 'grove'), gS = S[gIdx];
       const blue = (k === gIdx ? tp : k > gIdx && (k === gIdx + 1 && tp < 1) ? 1 - tp : 0);
-      cbox.style.opacity = blue.toFixed(3);
+      css(cbox, 'opacity', blue.toFixed(3));
       if (blue > 0) { clouds.forEach((c) => { const x0 = mobile() ? -300 : W * .42, x = x0 + ((c.x + t * .004 * c.sp) % 1) * (W - x0 + 200), yy = ((((c.y * (H + 300)) - (sy - gS.top) * c.sp * .6) % (H + 300)) + H + 300) % (H + 300) - 200;
-        c.c.style.transform = `translate(${x.toFixed(1)}px,${yy.toFixed(1)}px)`; }); }
-      const rk = io((gS.p - .12) / .7); $('#routeMask').style.strokeDashoffset = (1 - rk).toFixed(3);
-      $$('#route .pt').forEach((n) => n.classList.toggle('on', gS.e >= 1 && rk >= +n.dataset.at));
+        css(c.c, 'transform', `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0)`); }); }
+      const rk = io((gS.p - .12) / .7); css(routeMask, 'strokeDashoffset', (1 - rk).toFixed(3));
+      routePts.forEach((n) => n.classList.toggle('on', gS.e >= 1 && rk >= +n.dataset.at));
       const bp = S.find((s) => s.id === 'blueprint'), cf = c01((bp.p - .42) / .2) * (cur === S.indexOf(bp) ? 1 : 0);
-      cream.style.opacity = io(cf).toFixed(3);
+      css(cream, 'opacity', io(cf).toFixed(3));
       root.classList.toggle('cream', cf > .5 || (cur === S.indexOf(bp) && bp.p > .3));
-      const sh = S.find((s) => s.id === 'share'); seam.style.opacity = (cur === S.indexOf(sh) ? eo((sh.p - .12) / .2) * (1 - eo((sh.p - .32) / .2)) : 0).toFixed(3);
-      const orc = S.find((s) => s.id === 'orchard'), rw = reel.scrollWidth, rkk = io((orc.p - .12) / .82);
-      reel.style.transform = `translateX(${lerp(W, -rw + W * .55, rkk).toFixed(1)}px)`; reel.style.opacity = eo((orc.p - .08) / .08).toFixed(3);
-      $('#reelNo').textContent = pad(Math.min(20, Math.max(1, Math.round(rkk * 19) + 1)));
+      const sh = S.find((s) => s.id === 'share'); css(seam, 'opacity', (cur === S.indexOf(sh) ? eo((sh.p - .12) / .2) * (1 - eo((sh.p - .32) / .2)) : 0).toFixed(3));
+      const orc = S.find((s) => s.id === 'orchard'), rw = reelW || (reelW = reel.scrollWidth), rkk = io((orc.p - .12) / .82);
+      css(reel, 'transform', `translate3d(${lerp(W, -rw + W * .55, rkk).toFixed(1)}px,0,0)`); css(reel, 'opacity', eo((orc.p - .08) / .08).toFixed(3));
+      txt(reelNo, pad(Math.min(20, Math.max(1, Math.round(rkk * 19) + 1))));
 
       // pins follow the painting's camera
       pins.forEach((q) => { const s = S.find((x) => x.id === q.sc), T = tex[s.cfg.tex];
@@ -705,7 +719,7 @@ void main(){
         if (!show) { q.d.classList.remove('on'); return; }
         const cvr = cover(s.cfg, T), c = cam(s.cfg, s.p);
         const x = (.5 + (q.x - cvr[2] - c.pan[0]) * c.z / cvr[0]) * W, y = (.5 + (q.y - cvr[3] - c.pan[1]) * c.z / cvr[1]) * H;
-        q.d.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        css(q.d, 'transform', `translate3d(${x.toFixed(0)}px,${y.toFixed(0)}px,0)`);
         const idx = pins.filter((z) => z.sc === q.sc).indexOf(q);
         q.d.classList.toggle('on', s.p > .14 + idx * .12 && x > 20 && x < W - 20); });
 
@@ -713,23 +727,26 @@ void main(){
       S.forEach((s) => { if (s.top > sy + ih * 1.2 || s.top + s.h < sy - ih) return;
         s.items.forEach((it) => { let v = it.a === null ? 1 : eo((s.p - it.a) / .12);
           if (it.o) v *= 1 - eo((s.p - it.o[0]) / (it.o[1] - it.o[0]));
-          it.n.style.opacity = v.toFixed(3); it.n.style.translate = `0 ${((1 - v) * 28).toFixed(1)}px`;
-          if (it.a !== null) it.lines.forEach((l, j) => l.style.transform = `translateY(${((1 - eo((s.p - it.a - j * .035) / .14)) * 110).toFixed(1)}%)`);
-          if (it.count) it.count.textContent = Math.round(+it.count.dataset.count * eo((s.p - it.a) / .3)); }); });
+          css(it.n, 'opacity', v.toFixed(2)); css(it.n, 'translate', `0 ${((1 - v) * 28).toFixed(0)}px`);
+          if (it.a !== null) it.lines.forEach((l, j) => css(l, 'transform', `translateY(${((1 - eo((s.p - it.a - j * .035) / .14)) * 110).toFixed(0)}%)`));
+          if (it.count) txt(it.count, '' + Math.round(+it.count.dataset.count * eo((s.p - it.a) / .3))); }); });
 
       // particles
-      fc.clearRect(0, 0, W, H);
+      if (fxDirty) { fc.clearRect(0, 0, W, H); fxDirty = false; }
       if (m > 0) {
         const id = S[cur].id, dark = ['shell','crack','share'].includes(id) ? 1 : ['hero','grove'].includes(id) || root.classList.contains('cream') ? 0 : .5;
+        if (dark) fxDirty = true;
         if (dark) for (const d of dust) { d.y -= d.v * 16; if (d.y < -.02) d.y = 1.02;
           fc.fillStyle = `rgba(232,200,120,${((.25 + .35 * Math.sin(t * 1.3 + d.ph)) * dark).toFixed(3)})`; fc.beginPath(); fc.arc((d.x + Math.sin(t * .3 + d.ph) * .01) * W, d.y * H, d.r, 0, 7); fc.fill(); }
         const lf = id === 'orchard' ? 1 : id === 'tree' ? .7 : id === 'harvest' ? .35 : 0;
+        if (lf) fxDirty = true;
         if (lf) for (const l of leaves) { l.y += l.v * 16 * m; l.x += Math.sin(t * .8 + l.ph) * .0008; l.rot += l.vr; if (l.y > 1.05) { l.y = -.05; l.x = Math.random(); }
           fc.save(); fc.globalAlpha = .85 * lf; fc.translate(l.x * W, l.y * H); fc.rotate(l.rot); fc.scale(1, .45 + .4 * Math.abs(Math.sin(t * 2 + l.ph)));
           fc.fillStyle = l.c; fc.beginPath(); fc.ellipse(0, 0, l.s, l.s * .42, 0, 0, 7); fc.fill(); fc.restore(); }
         const ck = S.find((s) => s.id === 'crack');
         if (id === 'crack') { const T = tex[ck.cfg.tex]; if (T) { const cvr = cover(ck.cfg, T), c = cam(ck.cfg, ck.p);
           const ox = (.5 + (.775 - cvr[2] - c.pan[0]) * c.z / cvr[0]) * W, oy = (.5 + (.36 - cvr[3] - c.pan[1]) * c.z / cvr[1]) * H, burst = c01((ck.p - .3) / .5);
+          if (burst > 0) fxDirty = true;
           if (burst > 0) for (const f of frags) { const r = burst * f.sp * Math.min(W, H) * .35, gy = burst * burst * H * .25;
             fc.save(); fc.globalAlpha = (1 - burst) * .9; fc.translate(ox + Math.cos(f.a) * r, oy + Math.sin(f.a) * r * .6 + gy); fc.rotate(f.rot + burst * 4);
             fc.fillStyle = '#8a5f2c'; fc.beginPath(); fc.moveTo(-f.s, 0); fc.lineTo(f.s * .4, -f.s * .7); fc.lineTo(f.s, f.s * .5); fc.closePath(); fc.fill(); fc.restore(); } } }
@@ -739,9 +756,8 @@ void main(){
       bar.classList.toggle('solid', sy > 40);
       const last = S[S.length - 1], ch = sy > last.top + last.h - ih * .5 ? 5 : S[cur].ch;
       chapters.forEach((a) => a.classList.toggle('on', +a.dataset.ch === ch));
-      $('#sceneNo').textContent = pad(cur + 1); $('#sceneName').textContent = S[cur].name;
-      $('#track').style.setProperty('--p', c01(sy / Math.max(1, last.top + last.h - ih)).toFixed(3));
-      this.raf = requestAnimationFrame(frame);
+      txt(sceneNo, pad(cur + 1)); txt(sceneName, S[cur].name);
+      const tp_ = c01(sy / Math.max(1, last.top + last.h - ih)).toFixed(3); if (track._p !== tp_) { track._p = tp_; track.style.setProperty('--p', tp_); }
     };
     this.raf = requestAnimationFrame(frame);
   }
