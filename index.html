@@ -158,8 +158,23 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
   .wf .menu-btn{display:grid;place-items:center}
   .wf .side{left:var(--gl)!important;right:var(--gr)!important;top:auto!important;bottom:9vh!important;max-width:none!important}
   .wf .side.topm{top:86px!important;bottom:auto!important}
-  .wf .hide-m{display:none}
-  .wf .route{left:var(--gl);right:var(--gr);width:auto;top:96px}
+  .wf .hide-m{display:none!important}
+  .wf .hero-t{left:var(--gl)!important;right:var(--gr)!important;top:auto!important;bottom:12vh!important;max-width:none!important}
+  .wf .disp{font-size:clamp(36px,11vw,52px)}
+  .wf .h2{font-size:clamp(28px,8.4vw,40px)}
+  .wf .fact{margin-bottom:14px;padding-top:10px}
+  .wf .body{font-size:14px;margin-top:12px}
+  .wf .reel{top:17vh}
+  .wf .reel li{height:92px;padding:0 22px}
+  .wf .reel li span{font-size:26px}
+  .wf #shareText{width:74vw!important}
+  .wf #shareText .fact span{font-size:14px}
+  .wf .route text.big{font-size:46px}
+  .wf .route text.sm{display:none}
+  .wf .route circle{r:9px}
+  .wf .route circle.ring{r:22px}
+  .wf .counter{left:var(--gl);right:auto}
+  .wf .route{left:var(--gl);right:var(--gr);width:auto;top:92px}
   .wf .plan{grid-template-columns:1fr;gap:12px;border-top:0;bottom:auto;top:52vh}
   .wf .plan li{padding:0 0 0 20px}.wf .plan li::before{top:6px}
   .wf .two,.wf .foot,.wf .row2{grid-template-columns:1fr}
@@ -215,7 +230,7 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
     <!-- 01 -->
     <section class="scene" id="hero" style="height:200vh" data-name="Prologue" data-ch="0">
       <div class="sticky ts">
-        <div class="blk" style="left:var(--gl);top:22vh;max-width:min(780px,62vw)" data-out=".15 .5">
+        <div class="blk hero-t" style="left:var(--gl);top:22vh;max-width:min(780px,62vw)" data-out=".15 .5">
           <p class="mono gold fade" style="margin:0 0 22px">HaRam · Life branding · Juglans regia</p>
           <h1 class="disp"><span class="l hero-l"><span>단단한 껍질 속에,</span></span><span class="l hero-l"><span style="transition-delay:.12s"><em>가장 깊은 열매.</em></span></span></h1>
           <p class="body fade" style="color:#ecebe7;transition-delay:.6s">호두를 닮은 한 사람의 이야기. 36년 엔지니어의 시간 위에서 인생 2막을 여는 HaRam입니다.</p>
@@ -287,7 +302,7 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
     <!-- 06 -->
     <section class="scene" id="share" style="height:320vh" data-name="The Share" data-ch="2">
       <div class="sticky">
-        <div class="blk" style="left:50%;top:50%;width:min(360px,25vw);transform:translate(-50%,-50%);text-align:center" data-in=".32">
+        <div class="blk" id="shareText" style="left:50%;top:50%;width:min(360px,25vw);transform:translate(-50%,-50%);text-align:center" data-in=".32">
           <p class="mono gold" style="margin:0 0 16px">정월대보름 · 부럼</p>
           <p class="fact" style="display:block;border:0;padding:0;margin:0 auto 18px"><span>우리는 호두를 깨며 서로의 한 해 건강을 빕니다. 호두는 나눌 때 비로소 열매가 됩니다.</span></p>
           <h2 class="h2" style="font-size:clamp(28px,3.2vw,52px)"><span class="l"><span>반으로 나누면</span></span><span class="l"><span><em>두 배</em>가 됩니다.</span></span></h2>
@@ -305,13 +320,13 @@ a{color:#F2F1ED}a:hover{color:#C9A44C}
           <h2 class="h2" style="color:#fff"><span class="l"><span>열매는</span></span><span class="l"><span>바다를 <em>건넙니다.</em></span></span></h2>
           <p class="body" style="color:#dfe7f3">사막의 나라 UAE에서, 대전의 교실에서, 흑해의 항구 콘스탄차에서. 호두처럼 HaRam의 길도 동서를 오갔습니다.</p>
         </div>
-        <svg class="route hide-m" id="route" viewBox="0 0 1000 520" role="img" aria-label="UAE, 대전, 콘스탄차를 잇는 여정 지도">
+        <svg class="route" id="route" viewBox="0 0 1000 520" role="img" aria-label="UAE, 대전, 콘스탄차를 잇는 여정 지도">
           <g class="grat"><path d="M0 120H1000M0 240H1000M0 360H1000M0 480H1000"></path><path d="M100 0V520M300 0V520M500 0V520M700 0V520M900 0V520"></path></g>
           <defs><mask id="rm"><path id="routeMask" class="mk" d="M330 315 Q600 140 816 196 Q520 0 157 118 Q520 330 816 196" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"></path></mask></defs>
           <path class="path" d="M330 315 Q600 140 816 196 Q520 0 157 118 Q520 330 816 196" mask="url(#rm)"></path>
-          <g class="pt" data-at=".05" transform="translate(330 315)"><circle r="4"></circle><circle class="ring" r="11"></circle><text x="18" y="4" class="big">UAE</text><text x="18" y="24">24.45°N 54.38°E · 1년의 한국어 교실</text></g>
-          <g class="pt" data-at=".3" transform="translate(816 196)"><circle r="4"></circle><circle class="ring" r="11"></circle><text x="-18" y="-20" class="big" text-anchor="end">대전</text><text x="-18" y="2" text-anchor="end">36.35°N 127.38°E · 문화센터 · 무대 5회</text></g>
-          <g class="pt" data-at=".62" transform="translate(157 118)"><circle r="4"></circle><circle class="ring" r="11"></circle><text x="18" y="-10" class="big">콘스탄차</text><text x="18" y="12">44.17°N 28.63°E · 지금, 흑해의 엔지니어</text></g>
+          <g class="pt" data-at=".05" transform="translate(330 315)"><circle r="4"></circle><circle class="ring" r="11"></circle><text x="18" y="4" class="big">UAE</text><text class="sm" x="18" y="24">24.45°N 54.38°E · 1년의 한국어 교실</text></g>
+          <g class="pt" data-at=".3" transform="translate(816 196)"><circle r="4"></circle><circle class="ring" r="11"></circle><text x="-18" y="-20" class="big" text-anchor="end">대전</text><text class="sm" x="-18" y="2" text-anchor="end">36.35°N 127.38°E · 문화센터 · 무대 5회</text></g>
+          <g class="pt" data-at=".62" transform="translate(157 118)"><circle r="4"></circle><circle class="ring" r="11"></circle><text x="18" y="-10" class="big">콘스탄차</text><text class="sm" x="18" y="12">44.17°N 28.63°E · 지금, 흑해의 엔지니어</text></g>
           <g class="pt" data-at=".97" transform="translate(816 196)"><text x="18" y="44" style="fill:#e9d9a6">→ 2027.01 · 한국으로</text></g>
         </svg>
       </div>
@@ -506,7 +521,7 @@ float n(vec2 q){ vec2 i=floor(q), f=fract(q); f=f*f*(3.-2.*f);
 float fbm(vec2 q){ float a=.5, s=0.; for(int k=0;k<3;k++){ s+=a*n(q); q*=2.03; a*=.5; } return s; }
 vec2 toImg(vec2 s){ return uCover.zw + uPan + (s-.5)*uCover.xy/uZoom; }
 float depth(vec2 uv){
-  if(uMode==1) return .15 + .8*texture(uMask, uv).a;
+  if(uMode==1) return .15 + .8*textureLod(uMask, uv, 4.5).a; // blurred depth: no doubled edges
   float d = .25 + .3*uv.y;
   for(int i=0;i<3;i++){ if(i>=uNearN) break; vec4 e=uNear[i]; d = max(d, .5 + .45*smoothstep(1.,0.,length((uv-e.xy)/e.zw))); }
   return d;
@@ -628,6 +643,7 @@ void main(){
       return [sx, sy, cx, .5]; };
     const cam = (cfg, p) => { const k = io(p);
       let z = lerp(cfg.z[0], cfg.z[1], k), pan = L2(cfg.pan[0], cfg.pan[1], k), par = L2(cfg.par[0], cfg.par[1], k);
+      if (mobile() && !cfg.target) { z = 1 + (z - 1) * .45; pan = [pan[0] * .5, pan[1] * .5]; par = [par[0] * .4, par[1] * .4]; }
       if (cfg.target) { pan = [(cfg.target[0] - .5) * (1 - 1 / z), (cfg.target[1] - .5) * (1 - 1 / z)]; }
       return { z, pan, par }; };
 
@@ -648,7 +664,7 @@ void main(){
       const zoomIn = trans === 5 ? 1 + (1 - tp) * .45 : 1;
       gl.uniform1f(U.uZoom, c.z * zoomIn);
       gl.uniform2f(U.uPan, c.pan[0], c.pan[1]);
-      gl.uniform2f(U.uPar, (c.par[0] + ps.x * .03) * m, (c.par[1] + ps.y * .02) * m);
+      gl.uniform2f(U.uPar, (c.par[0] + (mobile() ? 0 : ps.x * .03)) * m, (c.par[1] + (mobile() ? 0 : ps.y * .02)) * m);
       gl.uniform2f(U.uRes, W, H);
       gl.uniform1f(U.uTime, t);
       gl.uniform1f(U.uAlpha, alpha);
@@ -658,7 +674,7 @@ void main(){
       gl.uniform1f(U.uSweep, cfg.sweep ? lerp(cfg.sweep[0], cfg.sweep[1], c01(extra.p)) : -9);
       gl.uniform1f(U.uDapple, (cfg.dapple || 0) * Math.min(1, m));
       gl.uniform1f(U.uSilk, (cfg.silk || 0) * m);
-      gl.uniform1f(U.uSplit, cfg.split ? eo((extra.p - .12) / .35) * (mobile() ? .2 : .14) : 0);
+      gl.uniform1f(U.uSplit, cfg.split ? eo((extra.p - .12) / .35) * (mobile() ? .38 : .14) : 0);
       gl.uniform3f(U.uSteam, cfg.steam ? cfg.steam[0] : 0, cfg.steam ? cfg.steam[1] : 0, cfg.steam ? Math.min(1, m) : 0);
       const nr = cfg.near || []; const nv = new Float32Array(12); nr.forEach((e, i) => nv.set(e, i * 4));
       gl.uniform4fv(U.uNear, nv); gl.uniform1i(U.uNearN, nr.length);
